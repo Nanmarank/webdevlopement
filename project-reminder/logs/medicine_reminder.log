@@ -1,0 +1,343 @@
+INFO 2025-08-26 20:20:10,294 medicine_reminder 18540 4124 Daily reminders reset
+INFO 2025-08-26 20:20:10,294 medicine_reminder 18540 4124 Medicine reminder service started
+INFO 2025-08-26 20:20:10,294 medicine_reminder 18540 9600 Daily reminders reset
+ERROR 2025-08-26 20:20:10,324 medicine_reminder 18540 9600 Error checking medicine reminders: (1054, "Unknown column 'reminder_medicine.dosage' in 'field list'")
+INFO 2025-08-26 20:20:10,333 autoreload 18540 4124 Watching for file changes with StatReloader
+INFO 2025-08-26 20:20:14,444 basehttp 18540 8312 "GET / HTTP/1.1" 200 3236
+WARNING 2025-08-26 20:20:14,636 log 18540 12256 Not Found: /favicon.ico
+WARNING 2025-08-26 20:20:14,637 basehttp 18540 12256 "GET /favicon.ico HTTP/1.1" 404 4801
+INFO 2025-08-26 20:20:20,131 basehttp 18540 8972 "POST / HTTP/1.1" 302 0
+ERROR 2025-08-26 20:20:20,314 log 18540 8972 Internal Server Error: /home/
+Traceback (most recent call last):
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\mysql\base.py", line 76, in execute
+    return self.cursor.execute(query, args)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\connections.py", line 280, in query
+    _mysql.connection.query(self, query)
+MySQLdb.OperationalError: (1054, "Unknown column 'reminder_profile.email' in 'field list'")
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\nanma\Desktop\project-reminder\reminder\views.py", line 48, in home
+    profile = Profile.objects.get(user=request.user)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\query.py", line 629, in get
+    num = len(clone)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\query.py", line 366, in __len__
+    self._fetch_all()
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\query.py", line 1949, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\query.py", line 91, in __iter__
+    results = compiler.execute_sql(
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\sql\compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\mysql\base.py", line 76, in execute
+    return self.cursor.execute(query, args)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\connections.py", line 280, in query
+    _mysql.connection.query(self, query)
+django.db.utils.OperationalError: (1054, "Unknown column 'reminder_profile.email' in 'field list'")
+ERROR 2025-08-26 20:20:20,314 basehttp 18540 8972 "GET /home/ HTTP/1.1" 500 172702
+ERROR 2025-08-26 20:21:10,338 medicine_reminder 18540 9600 Error checking medicine reminders: (1054, "Unknown column 'reminder_medicine.dosage' in 'field list'")
+INFO 2025-08-26 20:21:25,693 medicine_reminder 8296 5652 Daily reminders reset
+INFO 2025-08-26 20:21:25,693 medicine_reminder 8296 5652 Medicine reminder service started
+INFO 2025-08-26 20:21:25,693 medicine_reminder 8296 7080 Daily reminders reset
+ERROR 2025-08-26 20:21:25,715 medicine_reminder 8296 7080 Error checking medicine reminders: (1054, "Unknown column 'reminder_medicine.dosage' in 'field list'")
+INFO 2025-08-26 20:21:25,726 autoreload 8296 5652 Watching for file changes with StatReloader
+INFO 2025-08-26 20:21:27,160 basehttp 8296 14044 "GET / HTTP/1.1" 200 3236
+INFO 2025-08-26 20:21:29,368 basehttp 8296 14044 "GET /signup/ HTTP/1.1" 200 3622
+INFO 2025-08-26 20:21:45,769 basehttp 8296 14044 "POST /signup/ HTTP/1.1" 302 0
+ERROR 2025-08-26 20:21:45,869 log 8296 14044 Internal Server Error: /home/
+Traceback (most recent call last):
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\mysql\base.py", line 76, in execute
+    return self.cursor.execute(query, args)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\connections.py", line 280, in query
+    _mysql.connection.query(self, query)
+MySQLdb.OperationalError: (1054, "Unknown column 'reminder_profile.email' in 'field list'")
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\nanma\Desktop\project-reminder\reminder\views.py", line 48, in home
+    profile = Profile.objects.get(user=request.user)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\query.py", line 629, in get
+    num = len(clone)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\query.py", line 366, in __len__
+    self._fetch_all()
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\query.py", line 1949, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\query.py", line 91, in __iter__
+    results = compiler.execute_sql(
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\sql\compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\mysql\base.py", line 76, in execute
+    return self.cursor.execute(query, args)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\connections.py", line 280, in query
+    _mysql.connection.query(self, query)
+django.db.utils.OperationalError: (1054, "Unknown column 'reminder_profile.email' in 'field list'")
+ERROR 2025-08-26 20:21:45,873 basehttp 8296 14044 "GET /home/ HTTP/1.1" 500 172703
+ERROR 2025-08-26 20:22:25,727 medicine_reminder 8296 7080 Error checking medicine reminders: (1054, "Unknown column 'reminder_medicine.dosage' in 'field list'")
+ERROR 2025-08-26 20:23:25,735 medicine_reminder 8296 7080 Error checking medicine reminders: (1054, "Unknown column 'reminder_medicine.dosage' in 'field list'")
+ERROR 2025-08-26 20:24:25,747 medicine_reminder 8296 7080 Error checking medicine reminders: (1054, "Unknown column 'reminder_medicine.dosage' in 'field list'")
+ERROR 2025-08-26 20:25:25,762 medicine_reminder 8296 7080 Error checking medicine reminders: (1054, "Unknown column 'reminder_medicine.dosage' in 'field list'")
+ERROR 2025-08-26 20:26:25,764 medicine_reminder 8296 7080 Error checking medicine reminders: (1054, "Unknown column 'reminder_medicine.dosage' in 'field list'")
+INFO 2025-08-26 20:41:13,346 medicine_reminder 10280 8948 Daily reminders reset
+INFO 2025-08-26 20:41:13,346 medicine_reminder 10280 8948 Medicine reminder service started
+INFO 2025-08-26 20:41:13,346 medicine_reminder 10280 13156 Daily reminders reset
+INFO 2025-08-26 20:41:13,370 autoreload 10280 8948 Watching for file changes with StatReloader
+INFO 2025-08-26 20:41:20,003 basehttp 10280 9372 "GET / HTTP/1.1" 200 3236
+INFO 2025-08-26 20:41:22,289 basehttp 10280 9372 "POST / HTTP/1.1" 302 0
+ERROR 2025-08-26 20:41:22,339 log 10280 9372 Internal Server Error: /home/
+Traceback (most recent call last):
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\mysql\base.py", line 76, in execute
+    return self.cursor.execute(query, args)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\connections.py", line 280, in query
+    _mysql.connection.query(self, query)
+MySQLdb.OperationalError: (1054, "Unknown column 'reminder_profile.email' in 'field list'")
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\nanma\Desktop\project-reminder\reminder\views.py", line 48, in home
+    profile = Profile.objects.get(user=request.user)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\query.py", line 629, in get
+    num = len(clone)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\query.py", line 366, in __len__
+    self._fetch_all()
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\query.py", line 1949, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\query.py", line 91, in __iter__
+    results = compiler.execute_sql(
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\sql\compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\mysql\base.py", line 76, in execute
+    return self.cursor.execute(query, args)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\connections.py", line 280, in query
+    _mysql.connection.query(self, query)
+django.db.utils.OperationalError: (1054, "Unknown column 'reminder_profile.email' in 'field list'")
+ERROR 2025-08-26 20:41:22,342 basehttp 10280 9372 "GET /home/ HTTP/1.1" 500 172226
+INFO 2025-08-26 20:47:18,771 medicine_reminder 6916 17308 Daily reminders reset
+INFO 2025-08-26 20:47:18,771 medicine_reminder 6916 17308 Medicine reminder service started
+INFO 2025-08-26 20:47:18,771 medicine_reminder 6916 3844 Daily reminders reset
+INFO 2025-08-26 20:47:18,793 autoreload 6916 17308 Watching for file changes with StatReloader
+INFO 2025-08-26 20:47:20,784 basehttp 6916 16280 "GET / HTTP/1.1" 200 3236
+INFO 2025-08-26 20:47:25,067 basehttp 6916 16280 "POST / HTTP/1.1" 302 0
+ERROR 2025-08-26 20:47:25,107 log 6916 16280 Internal Server Error: /home/
+Traceback (most recent call last):
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\mysql\base.py", line 76, in execute
+    return self.cursor.execute(query, args)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\connections.py", line 280, in query
+    _mysql.connection.query(self, query)
+MySQLdb.OperationalError: (1054, "Unknown column 'reminder_profile.email' in 'field list'")
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\nanma\Desktop\project-reminder\reminder\views.py", line 48, in home
+    profile = Profile.objects.get(user=request.user)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\query.py", line 629, in get
+    num = len(clone)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\query.py", line 366, in __len__
+    self._fetch_all()
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\query.py", line 1949, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\query.py", line 91, in __iter__
+    results = compiler.execute_sql(
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\sql\compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\mysql\base.py", line 76, in execute
+    return self.cursor.execute(query, args)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\connections.py", line 280, in query
+    _mysql.connection.query(self, query)
+django.db.utils.OperationalError: (1054, "Unknown column 'reminder_profile.email' in 'field list'")
+ERROR 2025-08-26 20:47:25,107 basehttp 6916 16280 "GET /home/ HTTP/1.1" 500 172226
+INFO 2025-08-26 20:49:41,443 autoreload 6916 17308 C:\Users\nanma\Desktop\project-reminder\reminder\models.py changed, reloading.
+INFO 2025-08-26 20:49:41,930 medicine_reminder 8452 9992 Daily reminders reset
+INFO 2025-08-26 20:49:41,947 medicine_reminder 8452 9992 Medicine reminder service started
+INFO 2025-08-26 20:49:41,951 medicine_reminder 8452 2980 Daily reminders reset
+INFO 2025-08-26 20:49:41,987 autoreload 8452 9992 Watching for file changes with StatReloader
+INFO 2025-08-26 20:51:47,755 medicine_reminder 1860 12968 Daily reminders reset
+INFO 2025-08-26 20:51:47,755 medicine_reminder 1860 12968 Medicine reminder service started
+INFO 2025-08-26 20:51:47,755 medicine_reminder 1860 10600 Daily reminders reset
+INFO 2025-08-26 20:51:47,779 autoreload 1860 12968 Watching for file changes with StatReloader
+INFO 2025-08-26 20:51:48,163 basehttp 1860 13452 "GET / HTTP/1.1" 200 3236
+INFO 2025-08-26 20:51:49,720 basehttp 1860 13452 "GET / HTTP/1.1" 200 3236
+INFO 2025-08-26 20:51:54,483 basehttp 1860 13452 "POST / HTTP/1.1" 302 0
+ERROR 2025-08-26 20:51:54,531 log 1860 13452 Internal Server Error: /home/
+Traceback (most recent call last):
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\mysql\base.py", line 76, in execute
+    return self.cursor.execute(query, args)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\connections.py", line 280, in query
+    _mysql.connection.query(self, query)
+MySQLdb.OperationalError: (1054, "Unknown column 'reminder_profile.email' in 'field list'")
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\nanma\Desktop\project-reminder\reminder\views.py", line 48, in home
+    profile = Profile.objects.get(user=request.user)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\query.py", line 629, in get
+    num = len(clone)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\query.py", line 366, in __len__
+    self._fetch_all()
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\query.py", line 1949, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\query.py", line 91, in __iter__
+    results = compiler.execute_sql(
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\models\sql\compiler.py", line 1623, in execute_sql
+    cursor.execute(sql, params)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\django\db\backends\mysql\base.py", line 76, in execute
+    return self.cursor.execute(query, args)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\cursors.py", line 330, in _query
+    db.query(q)
+  File "C:\Users\nanma\Desktop\project-reminder\remind\lib\site-packages\MySQLdb\connections.py", line 280, in query
+    _mysql.connection.query(self, query)
+django.db.utils.OperationalError: (1054, "Unknown column 'reminder_profile.email' in 'field list'")
+ERROR 2025-08-26 20:51:54,533 basehttp 1860 13452 "GET /home/ HTTP/1.1" 500 172226
+INFO 2025-08-26 20:52:46,927 basehttp 1860 13452 "GET / HTTP/1.1" 200 3236

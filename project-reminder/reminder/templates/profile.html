@@ -1,0 +1,150 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Create Profile & Medicine - Medicine Reminder</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f8fa;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .form-container {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            width: 420px;
+        }
+        h1 {
+            margin-bottom: 25px;
+            color: #3498db;
+            text-align: center;
+        }
+        label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: block;
+            color: #333;
+        }
+        input[type="text"],
+        input[type="number"],
+        select,
+        input[type="time"],
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 18px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            resize: vertical;
+        }
+        textarea {
+            min-height: 80px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .back-link {
+            display: block;
+            margin-top: 15px;
+            text-align: center;
+            color: #555;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <h1>Create Profile</h1>
+    <form id="profileForm" method="POST" action="{% url 'profile' %}">
+        {% csrf_token %}
+
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age" min="0" max="120" placeholder="Your age" required />
+
+        <label for="gender">Gender</label>
+        <select id="gender" name="gender" required>
+            <option value="" disabled selected>Select your gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+            <option value="Prefer not to say">Prefer not to say</option>
+        </select>
+
+        <label for="medical_history">Medical History</label>
+        <textarea id="medical_history" name="medical_history" placeholder="Briefly describe your medical history (optional)"></textarea>
+
+        <label for="phone">Phone Number</label>
+        <input type="text" id="phone" name="phone" placeholder="e.g., +1234567890" required />
+
+        <button type="submit">Save Profile</button>
+    </form>
+
+    <div id="responseMessage" style="margin-top: 20px;"></div>
+
+    <a href="{% url 'home' %}" class="back-link">← Back to Home</a>
+</div>
+
+<script>
+document.getElementById('profileForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const form = e.target;
+    const data = new FormData(form);
+
+    const responseMessage = document.getElementById('responseMessage');
+    responseMessage.textContent = 'Saving...';
+
+    try {
+        const response = await fetch(form.action, {
+            method: 'POST',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRFToken': data.get('csrfmiddlewaretoken'),
+            },
+            body: data
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            responseMessage.style.color = 'green';
+            responseMessage.textContent = result.message;
+            form.reset();
+        } else {
+            responseMessage.style.color = 'red';
+            responseMessage.textContent = 'Error: ' + result.message;
+        }
+    } catch (error) {
+        responseMessage.style.color = 'red';
+        responseMessage.textContent = 'Unexpected error occurred.';
+    }
+});
+</script>
+</body>
+</html>

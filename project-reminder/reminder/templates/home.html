@@ -1,0 +1,227 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Medicine Reminder Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f5f8fa;
+            color: #333;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 80px auto 100px auto;
+            padding: 0 20px;
+        }
+
+        .profile-card,
+        .medicine-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .profile-card h2 {
+            margin-top: 0;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-info img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .button:hover {
+            background-color: #2980b9;
+        }
+
+        .delete-button {
+            background-color: #e74c3c !important;
+        }
+
+        .medicine-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .medicine-card {
+            border-left: 6px solid #27ae60;
+        }
+
+        .medicine-header {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .medicine-info {
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .status {
+            margin-top: 8px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .actions {
+            margin-top: 10px;
+        }
+
+        .actions .button {
+            margin-right: 10px;
+            background-color: #f39c12;
+        }
+
+        .no-meds {
+            background: #fce4e4;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        .add-button {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: #2ecc71;
+            margin-top: 20px;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: white;
+            border-top: 1px solid #ddd;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+        .bottom-nav a {
+            text-decoration: none;
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        .bottom-nav a:hover {
+            color: #2980b9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Profile Section -->
+        <div class="profile-card">
+            {% if profile %}
+            <div class="profile-info">
+                <img src="{% static 'images/user-default.png' %}" alt="User">
+                <div>
+                    <h2>👤 {{ profile.name }}</h2>
+                    <p>🎂 Age: {{ profile.age }}</p>
+                    <p>🚻 Gender: {{ profile.gender }}</p>
+                    <p>📋 History: {{ profile.medical_history }}</p>
+                    <p>📱 Phone: {{ profile.phone }}</p>
+                    <a href="{% url 'profile' %}" class="button">✏️ Edit Profile</a>
+                    <a href="{% url 'logout' %}" class="button" style="background-color: #e74c3c;">🚪 Logout</a>
+                </div>
+            </div>
+            {% else %}
+            <h2>Welcome, {{ user.username }}!</h2>
+            <p>You haven't created your profile yet.</p>
+            <a href="{% url 'profile' %}" class="button">➕ Complete Your Profile</a>
+            <a href="{% url 'logout' %}" class="button" style="background-color: #e74c3c;">🚪 Logout</a>
+            {% endif %}
+        </div>
+
+        <!-- Medicines Section -->
+        <div class="profile-card">
+            <h2>💊 Your Medicines</h2>
+
+            {% if medicines %}
+            <div class="medicine-list">
+                {% for med in medicines %}
+                <div class="medicine-card">
+                    <div class="medicine-header">💊 {{ med.name }}</div>
+                    <div class="medicine-info">
+                        📝 Description: {{ med.description|default:"No description" }}<br>
+                        ⏰ Reminder Times:<br>
+                        {% if med.reminder_time_1 %}
+                        • {{ med.reminder_time_1|time:"H:i" }}<br>
+                        {% endif %}
+                        {% if med.reminder_time_2 %}
+                        • {{ med.reminder_time_2|time:"H:i" }}<br>
+                        {% endif %}
+                        {% if med.reminder_time_3 %}
+                        • {{ med.reminder_time_3|time:"H:i" }}<br>
+                        {% endif %}
+                    </div>
+                    <div class="actions">
+                        <a href="#" class="button">✏️ Edit</a>
+                        <a href="{% url 'delete_medicine' med.id %}" class="button delete-button"
+                            onclick="return confirm('Are you sure you want to delete this medicine?');">🗑️ Delete</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="no-meds">
+                🕳️ No medicines added yet.
+            </div>
+            {% endif %}
+
+            {% if profile %}
+            <a href="{% url 'add_medicine' profile.id %}" class="button add-button">➕ Add Medicine</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <a href="{% url 'home' %}">🏠 Home</a>
+        {% if profile %}
+        <a href="{% url 'add_medicine' profile.id %}">➕ Add</a>
+        {% endif %}
+        <a href="{% url 'profile' %}">👤 Profile</a>
+        <a href="{% url 'logout' %}">🚪 Logout</a>
+    </div>
+
+</body>
+
+</html>
